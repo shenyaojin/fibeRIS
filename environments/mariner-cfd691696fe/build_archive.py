@@ -7,7 +7,7 @@ import shutil
 import tarfile
 import tempfile
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from install_offline import ROOT, locked_packages, sha256
 
@@ -20,16 +20,17 @@ def obtain(entry, cache, downloads):
             raise ValueError(f"Checksum mismatch in the local cache: {name}")
         return cached
     target = downloads / name
+    request = Request(url, headers={"User-Agent": "mariner-moose-conda-archive/1.0"})
     for attempt in range(4):
         try:
-            with urlopen(url, timeout=120) as response, target.open("wb") as dest:
+            with urlopen(request, timeout=120) as response, target.open("wb") as dest:
                 shutil.copyfileobj(response, dest)
             if sha256(target) != expected:
                 raise ValueError(f"Downloaded file does not match the lock: {name}")
             return target
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
             if attempt == 3:
-                raise
+                raise RuntimeError(f"Could not archive {url}: {error}") from error
             time.sleep(2 ** attempt)
 
 
