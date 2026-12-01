@@ -1,0 +1,29 @@
+{
+  "platform": "linux-64",
+  "source_commit_on_original_host": "cfd691696fe8b4208bd1879ca6c01ee7970e2d89",
+  "source_snapshot_commit": "fe89ee8b0335a1bee4d20129f6a3a79823aeb1e5",
+  "git_tree": "212fc9dadca3e616711f90cb84634b0597d047ab",
+  "conda_packages": 373,
+  "original_prefix_hidden_during_test": true,
+  "executable": "prebuilt modules/combined/combined-opt from the Mariner checkout",
+  "case": "prescribed-displacement 3D linear elasticity, ConstantJacobianProblem",
+  "mpi_ranks": 2,
+  "threads_per_rank": 1,
+  "steps": 1,
+  "dofs": 68121,
+  "converged": true,
+  "receivers": 51,
+  "reference": "archived run of the same Mariner input, first time step, matching receiver IDs and coordinates",
+  "displacement_relative_l2_error": 1.1432404021263736e-9,
+  "displacement_max_absolute_difference": 1.616120025348458e-13,
+  "capabilities": {
+    "petsc": "3.24.5",
+    "cuda": false,
+    "kokkos": false
+  },
+  "python": "3.14.0",
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "source_rebuilt_in_test": false,
+  "gpu_execution_tested": false
+}

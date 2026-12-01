@@ -1,0 +1,31 @@
+name: Archive the Mariner MOOSE Conda packages
+on:
+  push:
+    branches: [mariner-moose-conda]
+    paths:
+      - 'environments/mariner-cfd691696fe/**'
+      - '.github/workflows/archive-mariner-moose.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download and verify the locked public packages
+        working-directory: environments/mariner-cfd691696fe
+        run: python3 build_archive.py "$RUNNER_TEMP/mariner-moose-cpu-linux-64.tar" > "$RUNNER_TEMP/SHA256SUMS"
+      - name: Publish the offline archive
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create mariner-moose-cpu-cfd691696fe \
+            mariner-moose-cpu-linux-64.tar SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title 'Mariner MOOSE CPU environment (linux-64, cfd691696fe)' \
+            --notes 'Offline Conda package archive for the custom MOOSE source cfd691696fe. Verify SHA256SUMS, extract the tar, then run python3 install_offline.py with a fresh environment path. Includes all 373 pinned packages.'
